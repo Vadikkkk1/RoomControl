@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Шпаргалка — Комната со светом и жалюзи</title>
+<style>
+  @page { size: A4; margin: 14mm 13mm 14mm 13mm; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 10.5pt;
+    line-height: 1.38;
+    color: #1b1f24;
+  }
+  h1 { font-size: 20pt; margin: 0 0 2mm 0; line-height: 1.15; }
+  h2 {
+    font-size: 13.5pt; margin: 0 0 3mm 0; padding: 2mm 3mm;
+    background: #1f3a5f; color: #fff; border-radius: 2mm;
+    page-break-after: avoid;
+  }
+  h3 { font-size: 11.5pt; margin: 5mm 0 2mm 0; color: #1f3a5f; page-break-after: avoid; }
+  h4 { font-size: 10.5pt; margin: 3mm 0 1.5mm 0; page-break-after: avoid; }
+  p { margin: 0 0 2.5mm 0; }
+  ul, ol { margin: 0 0 2.5mm 0; padding-left: 5.5mm; }
+  li { margin-bottom: 1.2mm; }
+  .page { page-break-after: always; }
+  .page:last-child { page-break-after: auto; }
+  .lead { font-size: 11.5pt; }
+  .small { font-size: 9pt; color: #55606c; }
+  .muted { color: #55606c; }
+
+  .box { border: 0.35mm solid #c5ccd6; border-radius: 2mm; padding: 3mm 3.5mm; margin: 0 0 3mm 0; background: #f8fafc; }
+  .box-warn { border-color: #e0a800; background: #fff8e1; }
+  .box-good { border-color: #2e7d32; background: #eef7ee; }
+  .box-title { font-weight: 700; margin-bottom: 1.5mm; }
+
+  code, .mono { font-family: Consolas, "Courier New", monospace; font-size: 9.3pt; }
+  code { background: #eef1f5; padding: 0.2mm 1mm; border-radius: 1mm; }
+  pre {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt; line-height: 1.32;
+    background: #f4f6f9; border: 0.3mm solid #d5dbe3; border-radius: 1.5mm;
+    padding: 2.5mm 3mm; margin: 0 0 2.5mm 0; white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+  pre code { background: none; padding: 0; font-size: 9pt; }
+  .c { color: #6a737d; font-style: italic; }  /* комментарий */
+  .k { color: #0033b3; font-weight: 700; }     /* ключевое слово */
+  .t { color: #067d17; }                       /* тип/строка */
+  .a { color: #871094; }                       /* аннотация/прочее */
+
+  table { width: 100%; border-collapse: collapse; margin: 0 0 3mm 0; font-size: 9.5pt; }
+  th, td { border: 0.3mm solid #c5ccd6; padding: 1.5mm 2mm; text-align: left; vertical-align: top; }
+  th { background: #e6edf5; font-weight: 700; }
+  tr { page-break-inside: avoid; }
+
+  .chain { display: flex; align-items: stretch; gap: 0; margin: 2mm 0 3mm 0; }
+  .chain .step {
+    flex: 1; border: 0.4mm solid #1f3a5f; border-radius: 2mm;
+    padding: 2mm 1.5mm; text-align: center; background: #fff; margin-right: 1.5mm;
+  }
+  .chain .step:last-child { margin-right: 0; }
+  .chain .step .n { font-weight: 700; color: #1f3a5f; font-size: 8.5pt; }
+  .chain .step .w { font-weight: 700; font-size: 10.5pt; }
+  .chain .step .d { font-size: 8.3pt; color: #55606c; }
+
+  .flow { display: flex; flex-direction: column; gap: 1.6mm; margin: 2mm 0 3mm 0; }
+  .flow .row { display: flex; align-items: center; }
+  .flow .tag {
+    min-width: 24mm; text-align: center; font-weight: 700; font-size: 8.5pt;
+    border-radius: 1.5mm; padding: 1.3mm 1mm; color: #fff;
+  }
+  .flow .tag.view { background: #6b4e9e; }
+  .flow .tag.menu { background: #8a63b8; }
+  .flow .tag.ctrl { background: #1f6fb2; }
+  .flow .tag.model { background: #2e7d32; }
+  .flow .tag.dev { background: #b26a1f; }
+  .flow .arrow { width: 10mm; text-align: center; color: #55606c; font-size: 11pt; }
+  .flow .what { flex: 1; border: 0.3mm solid #c5ccd6; border-radius: 1.5mm; padding: 1.3mm 2mm; font-size: 9.2pt; background: #fff; }
+
+  .cols2 { display: flex; gap: 4mm; }
+  .cols2 > div { flex: 1; }
+
+  .cover { text-align: left; padding-top: 6mm; }
+  .cover .sub { font-size: 13pt; color: #55606c; margin-bottom: 5mm; }
+  .toc { border: 0.35mm solid #c5ccd6; border-radius: 2mm; padding: 3mm 4mm; background: #f8fafc; }
+  .toc ol { margin: 0; padding-left: 6mm; }
+  .toc li { margin-bottom: 1.4mm; font-size: 10.5pt; }
+
+  .q { font-weight: 700; margin: 3mm 0 1mm 0; page-break-after: avoid; }
+  .qa { page-break-inside: avoid; margin-bottom: 3mm; }
+  .badge { display: inline-block; font-size: 8pt; font-weight: 700; padding: 0.4mm 1.6mm; border-radius: 1mm; color: #fff; background: #1f3a5f; }
+</style>
+</head>
+<body>
+
+<!-- ============================ СТРАНИЦА 1: ОБЛОЖКА ============================ -->
+<div class="page">
+  <h1>Шпаргалка к защите РГР<br>«Комната со светом и жалюзи»</h1>
+  <div class="sub">Паттерны: Команда + Стратегия + MVC + Наблюдатель (Observer)</div>
+
+  <div class="box box-good">
+    <div class="box-title">Что это за программа (говорить это первым)</div>
+    <p class="lead" style="margin-bottom:0">Графическая комната: окно с жалюзи, лампа на потолке, стол. Справа — один пульт с четырьмя кнопками:
+    <b>ON</b>, <b>OFF</b>, <b>СВЕТ</b>, <b>ЖАЛЮЗИ</b>. Кнопки СВЕТ и ЖАЛЮЗИ <b>переключают пульт</b> на устройство, а ON и OFF
+    <b>включают/выключают то, на что пульт сейчас переключён</b>.</p>
+  </div>
+
+  <div class="box">
+    <div class="box-title">Главная цепочка — выучить наизусть</div>
+    <div class="chain">
+      <div class="step"><div class="n">1</div><div class="w">Кнопка</div><div class="d">CommandActionListener</div></div>
+      <div class="step"><div class="n">2</div><div class="w">Команда</div><div class="d">TurnOn / TurnOff / SwitchDevice</div></div>
+      <div class="step"><div class="n">3</div><div class="w">Контроллер</div><div class="d">Controller</div></div>
+      <div class="step"><div class="n">4</div><div class="w">Стратегия</div><div class="d">LightDevice / BlindsDevice</div></div>
+      <div class="step"><div class="n">5</div><div class="w">Модель</div><div class="d">Room</div></div>
+      <div class="step"><div class="n">6</div><div class="w">Вид</div><div class="d">RoomPanel / RemotePanel</div></div>
+    </div>
+    <p class="small" style="margin-bottom:0">Нажали кнопку → она вызывает команду → команда просит контроллер → контроллер дёргает нужное устройство →
+    устройство меняет комнату → комната оповещает виды → виды перерисовываются.</p>
+  </div>
+
+  <div class="toc">
+    <b>Содержание</b>
+    <ol>
+      <li>Что такое Java-программа: класс, объект, метод, поле</li>
+      <li>Как всё устроено: три пакета и что в каждом лежит</li>
+      <li>Каждый файл построчно: что за строка и зачем она</li>
+      <li>Схема: кто кого вызывает (с картинкой)</li>
+      <li>Две цепочки: нажали «ЖАЛЮЗИ», потом ON, потом OFF</li>
+      <li>Четыре паттерна на пальцах: Команда, Стратегия, MVC, Observer</li>
+      <li>Где в коде что искать (таблица-шпаргалка)</li>
+      <li>Вопросы на защите и готовые ответы</li>
+      <li>Мини-глоссарий Java-слов</li>
+    </ol>
+  </div>
+
+  <div class="box box-warn" style="margin-top:5mm">
+    <div class="box-title">Если времени совсем мало — читайте только это</div>
+    <ol style="margin-bottom:0">
+      <li>Главная цепочка выше (6 шагов).</li>
+      <li>Три пакета: <b>model</b> — данные, <b>controller</b> — дирижёр, <b>view</b> — экран.</li>
+      <li>Пульт хранит одно поле <code>current</code> (тип <code>Device</code>) — это стратегия. «СВЕТ»/«ЖАЛЮЗИ» его меняют, ON/OFF его используют.</li>
+      <li>Кнопка не рисует. Рисует вид, когда модель говорит «я изменилась» (Observer).</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============================ СТРАНИЦА 2: JAVA С НУЛЯ ============================ -->
+<div class="page">
+  <h2>1. Что такое Java-программа (минимум, без которого не объяснить)</h2>
+
+  <p>Java-программа — это <b>набор классов</b> в файлах <code>.java</code>. Класс — это как <b>чертёж</b> или <b>коробка с кодом</b>.
+  Объект — это <b>вещь, сделанная по чертежу</b>. Например, класс <code>Room</code> — чертёж комнаты,
+  а <code>new Room()</code> — конкретная комната в памяти.</p>
+
+  <table>
+    <tr><th style="width:38mm">Слово в коде</th><th>Что значит простыми словами</th></tr>
+    <tr><td><code>class</code></td><td>«Объявляю новый класс» — коробка с полями и методами.</td></tr>
+    <tr><td><code>interface</code></td><td>«Договор»: список методов без реализации. Кто его реализует (<code>implements</code>), обязан эти методы написать.</td></tr>
+    <tr><td><code>public</code> / <code>private</code></td><td><code>public</code> — доступно всем; <code>private</code> — только внутри этого класса.</td></tr>
+    <tr><td><code>void</code></td><td>Метод ничего не возвращает (просто делает действие).</td></tr>
+    <tr><td><code>boolean</code></td><td>Тип «да/нет»: <code>true</code> или <code>false</code>.</td></tr>
+    <tr><td><code>new</code></td><td>«Создай новый объект по чертежу».</td></tr>
+    <tr><td><code>return</code></td><td>«Верни значение из метода».</td></tr>
+    <tr><td><code>extends</code></td><td>«Наследует» — берёт всё от другого класса и добавляет своё. <code>Room extends Observable</code>.</td></tr>
+    <tr><td><code>implements</code></td><td>«Выполняет договор интерфейса». <code>LightDevice implements Device</code>.</td></tr>
+    <tr><td><code>@Override</code></td><td>Пометка «я заменяю метод родителя/интерфейса». Не обязательна для работы, но помогает не ошибиться.</td></tr>
+    <tr><td><code>final</code></td><td>«Запоминается один раз и больше не меняется».</td></tr>
+  </table>
+
+  <h3>Как читать строку кода</h3>
+  <pre><code><span class="k">private</span> <span class="k">boolean</span> lightOn;          <span class="c">// поле: «горит ли свет». boolean — да/нет</span>
+<span class="k">public</span> <span class="k">void</span> setLightOn(<span class="k">boolean</span> on) {   <span class="c">// метод: принимает да/нет, ничего не возвращает</span>
+    lightOn = on;                       <span class="c">// запоминаем значение в поле</span>
+}
+<span class="k">if</span> (this.lightOn == lightOn) <span class="k">return</span>;   <span class="c">// if — «если». == — «равно ли». return — выйти из метода</span></code></pre>
+
+  <ul>
+    <li><b>Поле</b> — переменная внутри объекта. У каждого объекта своя.</li>
+    <li><b>Метод</b> — действие объекта. <code>room.setLightOn(true)</code> — «скажи комнате: свет включён».</li>
+    <li><b>Конструктор</b> — метод, который вызывается при <code>new</code>. Имя совпадает с именем класса, <code>void</code> не пишется.
+      <code>public LightDevice(Room room) { ... }</code>.</li>
+    <li><b>Геттер</b> — метод-вопрос: <code>isLightOn()</code>. <b>Сеттер</b> — метод-приказ: <code>setLightOn(true)</code>.</li>
+    <li><code>this.lightOn</code> — «поле <b>этого</b> объекта», когда параметр называется так же.</li>
+    <li><code>!</code> перед boolean — «НЕ»: <code>!room.isBlindsClosed()</code> = «жалюзи не закрыты» = «открыты».</li>
+  </ul>
+
+  <div class="box">
+    <div class="box-title">Swing: окно, панель, кнопка</div>
+    <ul style="margin-bottom:0">
+      <li><code>JFrame</code> — окно программы (с крестиком и заголовком).</li>
+      <li><code>JPanel</code> — прямоугольная панель внутри окна; на ней можно рисовать и класть кнопки.</li>
+      <li><code>JButton</code> — кнопка. <code>JToolBar</code> — панель-полоска, на которую удобно навешивать кнопки.</li>
+      <li><code>paintComponent(Graphics g)</code> — метод, который Swing сам вызывает, когда панель нужно нарисовать. <code>g</code> — «кисточка».</li>
+      <li><code>repaint()</code> — «перерисуй панель» (Swing потом сам вызовет <code>paintComponent</code>).</li>
+      <li><code>Graphics</code>: <code>setColor</code> (взять цвет), <code>fillRect(x,y,w,h)</code> (прямоугольник), <code>fillOval</code> (овал), <code>drawString</code> (текст).</li>
+    </ul>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-title">Координаты в рисовании</div>
+    <p style="margin-bottom:0">Начало координат <code>(0, 0)</code> — <b>левый верхний угол</b> панели. Ось X идёт вправо, ось Y — <b>вниз</b>.
+    Поэтому <code>y = 320</code> — это ниже, чем <code>y = 60</code>.</p>
+  </div>
+</div>
+
+<!-- ============================ СТРАНИЦА 3: СТРУКТУРА ============================ -->
+<div class="page">
+  <h2>2. Как всё устроено: пакеты и файлы</h2>
+
+  <p><b>Пакет</b> — это папка для классов. В Java пакет пишется первой строкой файла: <code>package org.example.model;</code>.
+  Это нужно, чтобы классы не путались и чтобы было видно разделение MVC.</p>
+
+  <pre><code>src/main/java/org/example/
+├── BootClass.java                 <span class="c">— точка входа, метод main</span>
+├── model/                         <span class="c">— МОДЕЛЬ: данные и правила</span>
+│   ├── Room.java                  <span class="c">— комната: свет, жалюзи, выбранное устройство</span>
+│   └── device/                    <span class="c">— СТРАТЕГИИ (устройства)</span>
+│       ├── Device.java            <span class="c">— интерфейс: on(), off(), isOn(), getName()</span>
+│       ├── LightDevice.java       <span class="c">— свет</span>
+│       └── BlindsDevice.java      <span class="c">— жалюзи</span>
+├── controller/
+│   └── Controller.java            <span class="c">— КОНТРОЛЛЕР: единственный, кто меняет модель</span>
+└── view/                          <span class="c">— ВИД: только показ</span>
+    ├── MyFrame.java               <span class="c">— окно</span>
+    ├── RoomPanel.java             <span class="c">— рисует комнату</span>
+    ├── RemotePanel.java           <span class="c">— рисует пульт и подпись «Управляет: …»</span>
+    └── menu/                      <span class="c">— кнопки и КОМАНДЫ</span>
+        ├── AppCommand.java        <span class="c">— интерфейс команды: execute()</span>
+        ├── CommandActionListener.java <span class="c">— переходник кнопка → команда</span>
+        ├── SwitchDevice.java      <span class="c">— команда кнопок СВЕТ / ЖАЛЮЗИ</span>
+        ├── TurnOn.java            <span class="c">— команда кнопки ON</span>
+        └── TurnOff.java           <span class="c">— команда кнопки OFF</span></code></pre>
+
+  <h3>Кто за что отвечает — три роли MVC</h3>
+  <table>
+    <tr><th style="width:30mm">Слой</th><th>Что делает</th><th>Что ему НЕЛЬЗЯ</th></tr>
+    <tr><td><b>Model</b><br><span class="small">model, model.device</span></td>
+        <td>Хранит состояние (свет горит? жалюзи закрыты? что выбрано на пульте). Меняет его по приказу. Оповещает наблюдателей.</td>
+        <td>Не знает про кнопки, окна, Swing и рисование.</td></tr>
+    <tr><td><b>View</b><br><span class="small">view, view.menu</span></td>
+        <td>Рисует комнату и пульт. Читает модель через геттеры. Создаёт кнопки.</td>
+        <td>Не меняет модель сам. Не содержит бизнес-логики.</td></tr>
+    <tr><td><b>Controller</b><br><span class="small">controller</span></td>
+        <td>Связывает всё: создаёт модель, устройства, пульт, виды. Выполняет действия кнопок: переключить устройство, включить, выключить.</td>
+        <td>Не рисует. Не знает, как выглядит кнопка.</td></tr>
+  </table>
+
+  <div class="box">
+    <div class="box-title">Как всё создаётся при запуске (порядок в Controller)</div>
+    <ol style="margin-bottom:0">
+      <li>Создаётся <code>Room</code> (комната).</li>
+      <li>Создаются два устройства: <code>LightDevice(room)</code> и <code>BlindsDevice(room)</code> — оба помнят одну и ту же комнату.</li>
+      <li>Комнате говорят: «текущее устройство — свет» (<code>room.setCurrent(light)</code>).</li>
+      <li>Создаётся панель комнаты <code>RoomPanel(room)</code>.</li>
+      <li>Создаётся пульт: <code>JToolBar</code> с 4 кнопками, каждой привязана команда.</li>
+      <li>Создаётся панель пульта <code>RemotePanel(room, remote)</code>.</li>
+      <li>Панели подписываются на комнату: <code>room.addObserver(...)</code>.</li>
+      <li>Создаётся окно, в него кладутся обе панели, окно показывается.</li>
+    </ol>
+  </div>
+</div>
+
+<!-- ============================ СТРАНИЦА 4: ROOM И DEVICE ============================ -->
+<div class="page">
+  <h2>3. Файлы построчно. Модель: Room и устройства</h2>
+
+  <h3>Room.java — комната (модель)</h3>
+  <pre><code><span class="k">public class</span> Room <span class="k">extends</span> Observable {
+    <span class="k">private boolean</span> lightOn;                <span class="c">// горит ли свет (по умолчанию false — выключен)</span>
+    <span class="k">private boolean</span> blindsClosed = <span class="k">true</span>;    <span class="c">// закрыты ли жалюзи (по умолчанию true — закрыты)</span>
+
+    <span class="k">private</span> Device current;                <span class="c">// на какое устройство сейчас переключён пульт</span>
+
+    <span class="k">public void</span> setCurrent(Device device) {
+        current = device;
+        update();                          <span class="c">// сообщить видам: «состояние изменилось»</span>
+    }
+
+    <span class="k">public</span> Device getCurrent() { <span class="k">return</span> current; }  <span class="c">// вопрос: «чем сейчас управляем?»</span>
+
+    <span class="k">public boolean</span> isLightOn() { <span class="k">return</span> lightOn; }        <span class="c">// вопрос: «свет горит?»</span>
+    <span class="k">public boolean</span> isBlindsClosed() { <span class="k">return</span> blindsClosed; } <span class="c">// вопрос: «жалюзи закрыты?»</span>
+
+    <span class="k">public void</span> setLightOn(<span class="k">boolean</span> lightOn) {
+        <span class="k">if</span> (<span class="k">this</span>.lightOn == lightOn) <span class="k">return</span>;   <span class="c">// если уже так — ничего не делаем</span>
+        <span class="k">this</span>.lightOn = lightOn;
+        update();                          <span class="c">// изменилось — оповестить</span>
+    }
+
+    <span class="k">public void</span> setBlindsClosed(<span class="k">boolean</span> blindsClosed) {
+        <span class="k">if</span> (<span class="k">this</span>.blindsClosed == blindsClosed) <span class="k">return</span>;
+        <span class="k">this</span>.blindsClosed = blindsClosed;
+        update();
+    }
+
+    <span class="k">public void</span> update() {
+        setChanged();                      <span class="c">// «у меня правда изменения»</span>
+        notifyObservers();                 <span class="c">// разослать сигнал всем Observer</span>
+    }
+}</code></pre>
+
+  <ul>
+    <li><code>extends Observable</code> — «комната умеет оповещать подписчиков». Это встроенный класс Java.</li>
+    <li>Вопрос <b>зачем</b> <code>setChanged()</code>: <code>notifyObservers()</code> без него <b>молчит</b>. Это защита от лишних сигналов, но новички часто забывают — и «экран не обновляется».</li>
+    <li>Проверка <code>if (this.lightOn == lightOn) return;</code> — если значение не меняется, сигнал не шлём (не мигаем зря).</li>
+    <li>Комната <b>не знает</b>, кто на неё подписан. Ей всё равно — панель это или десять панелей.</li>
+  </ul>
+
+  <h3>device/Device.java — стратегия (интерфейс)</h3>
+  <pre><code><span class="k">public interface</span> Device {
+    <span class="k">void</span> on();
+    <span class="k">void</span> off();
+    <span class="k">boolean</span> isOn();
+    String getName();
+}</code></pre>
+  <p>Это <b>договор</b>: «любое устройство умеет включаться (<code>on</code>), выключаться (<code>off</code>), отвечать, включено ли оно (<code>isOn</code>), и называться (<code>getName</code>)».
+  Пульт работает только с этим интерфейсом и <b>не знает</b>, свет там или жалюзи. Это и есть <b>паттерн Стратегия</b>: стратегия — это объект, который подменяется, а код вокруг не меняется.</p>
+
+  <h3>device/LightDevice.java — стратегия «свет»</h3>
+  <pre><code><span class="k">public class</span> LightDevice <span class="k">implements</span> Device {
+    <span class="k">private final</span> Room room;                 <span class="c">// помнит комнату, которую обслуживает</span>
+
+    <span class="k">public</span> LightDevice(Room room) { <span class="k">this</span>.room = room; }  <span class="c">// конструктор: запомнили комнату</span>
+
+    <span class="k">@Override public void</span> on()  { room.setLightOn(<span class="k">true</span>); }   <span class="c">// включить свет</span>
+    <span class="k">@Override public void</span> off() { room.setLightOn(<span class="k">false</span>); }  <span class="c">// выключить свет</span>
+    <span class="k">@Override public boolean</span> isOn() { <span class="k">return</span> room.isLightOn(); }
+    <span class="k">@Override public</span> String getName() { <span class="k">return</span> <span class="t">"СВЕТ"</span>; }
+}</code></pre>
+
+  <h3>device/BlindsDevice.java — стратегия «жалюзи»</h3>
+  <pre><code><span class="k">public class</span> BlindsDevice <span class="k">implements</span> Device {
+    <span class="k">private final</span> Room room;
+    <span class="k">public</span> BlindsDevice(Room room) { <span class="k">this</span>.room = room; }
+
+    <span class="k">@Override public void</span> on()  { room.setBlindsClosed(<span class="k">false</span>); } <span class="c">// «включить» жалюзи = ОТКРЫТЬ</span>
+    <span class="k">@Override public void</span> off() { room.setBlindsClosed(<span class="k">true</span>); }  <span class="c">// «выключить» жалюзи = ЗАКРЫТЬ</span>
+    <span class="k">@Override public boolean</span> isOn() { <span class="k">return</span> !room.isBlindsClosed(); } <span class="c">// «вкл» = не закрыты = открыты</span>
+    <span class="k">@Override public</span> String getName() { <span class="k">return</span> <span class="t">"ЖАЛЮЗИ"</span>; }
+}</code></pre>
+
+  <div class="box box-warn">
+    <div class="box-title">Частый вопрос: почему у жалюзи on() делает closed = false?</div>
+    <p style="margin-bottom:0">Потому что для пульта «включить» значит «привести устройство в рабочее/активное состояние». Для света это «гореть», для жалюзи — «быть открытыми» (в комнату попадает свет).
+    В коде модели поле называется честно — <code>blindsClosed</code>, а стратегия переводит <code>on/off</code> в <code>false/true</code>.</p>
+  </div>
+</div>
+
+<!-- ============================ СТРАНИЦА 5: КОМАНДЫ И КОНТРОЛЛЕР ============================ -->
+<div class="page">
+  <h2>3 (продолжение). Команды, контроллер, точка входа</h2>
+
+  <h3>view/menu/AppCommand.java — интерфейс команды</h3>
+  <pre><code><span class="k">public interface</span> AppCommand {
+    <span class="k">void</span> execute();
+}</code></pre>
+  <p>Одна строка смысла: «у команды есть <code>execute()</code>». Кнопка не знает, что внутри команды — просто зовёт <code>execute()</code>.</p>
+
+  <h3>view/menu/CommandActionListener.java — переходник кнопка → команда</h3>
+  <pre><code><span class="k">public class</span> CommandActionListener <span class="k">extends</span> AbstractAction {
+    <span class="k">private final transient</span> AppCommand command;      <span class="c">// наша команда</span>
+
+    <span class="k">public</span> CommandActionListener(String name, Icon icon, AppCommand command) {
+        <span class="k">super</span>(name, icon);                             <span class="c">// надпись на кнопке</span>
+        <span class="k">this</span>.command = command;
+    }
+
+    <span class="k">@Override public void</span> actionPerformed(ActionEvent event) {
+        command.execute();                            <span class="c">// нажали — выполнили команду</span>
+    }
+}</code></pre>
+  <ul>
+    <li><code>AbstractAction</code> — готовый класс Swing: его можно класть на <code>JToolBar</code> как кнопку. У него есть имя, иконка и метод <code>actionPerformed</code>.</li>
+    <li>Здесь <b>нет</b> <code>repaint()</code> и нет <code>room</code> — кнопка не рисует и не трогает модель.</li>
+    <li><code>transient</code> — техническая пометка «не сохранять при сериализации», на смысл не влияет.</li>
+  </ul>
+
+  <h3>view/menu/SwitchDevice.java — кнопки «СВЕТ» и «ЖАЛЮЗИ»</h3>
+  <pre><code><span class="k">public class</span> SwitchDevice <span class="k">implements</span> AppCommand {
+    <span class="k">private final</span> Controller controller;
+    <span class="k">private final</span> Device device;            <span class="c">// какое устройство выбрать</span>
+
+    <span class="k">public</span> SwitchDevice(Controller controller, Device device) {
+        <span class="k">this</span>.controller = controller;
+        <span class="k">this</span>.device = device;
+    }
+
+    <span class="k">@Override public void</span> execute() {
+        controller.switchDevice(device);      <span class="c">// «переключи пульт на это устройство»</span>
+    }
+}</code></pre>
+  <p>Один класс обслуживает <b>две</b> кнопки: в конструктор передают разный <code>device</code> — для «СВЕТ» это <code>LightDevice</code>, для «ЖАЛЮЗИ» это <code>BlindsDevice</code>.</p>
+
+  <h3>view/menu/TurnOn.java и TurnOff.java — кнопки ON и OFF</h3>
+  <pre><code><span class="k">public class</span> TurnOn <span class="k">implements</span> AppCommand {
+    <span class="k">private final</span> Controller controller;
+    <span class="k">public</span> TurnOn(Controller controller) { <span class="k">this</span>.controller = controller; }
+    <span class="k">@Override public void</span> execute() { controller.turnOn(); }   <span class="c">// «включи то, что выбрано»</span>
+}
+<span class="c">// TurnOff — точно так же, только controller.turnOff()</span></code></pre>
+  <p>Заметьте: здесь <b>нет</b> ни слова «свет» или «жалюзи». Какое устройство включать — решает контроллер, глядя на <code>room.getCurrent()</code>.</p>
+
+  <h3>controller/Controller.java — дирижёр</h3>
+  <pre><code><span class="k">public class</span> Controller {
+    <span class="k">private static</span> Controller instance;          <span class="c">// один-единственный контроллер (синглтон)</span>
+
+    <span class="k">private final</span> Room room = <span class="k">new</span> Room();
+    <span class="k">private final</span> Device light;
+    <span class="k">private final</span> Device blinds;
+
+    <span class="k">private</span> Controller() {                        <span class="c">// конструктор private — new снаружи нельзя</span>
+        light  = <span class="k">new</span> LightDevice(room);         <span class="c">// стратегия «свет»</span>
+        blinds = <span class="k">new</span> BlindsDevice(room);        <span class="c">// стратегия «жалюзи»</span>
+        room.setCurrent(light);                    <span class="c">// сначала пульт управляет светом</span>
+
+        roomPanel   = <span class="k">new</span> RoomPanel(room);
+        remotePanel = <span class="k">new</span> RemotePanel(room, createRemote());
+
+        room.addObserver(roomPanel);               <span class="c">// виды подписались на модель</span>
+        room.addObserver(remotePanel);
+
+        frame = <span class="k">new</span> MyFrame();
+        frame.setPanels(roomPanel, remotePanel);
+        frame.pack();
+        frame.setVisible(<span class="k">true</span>);
+    }
+
+    <span class="k">public static synchronized</span> Controller getInstance() {  <span class="c">// «дай контроллер»</span>
+        <span class="k">if</span> (instance == <span class="k">null</span>) instance = <span class="k">new</span> Controller();
+        <span class="k">return</span> instance;
+    }
+
+    <span class="k">private</span> JToolBar createRemote() {              <span class="c">// пульт: 4 кнопки</span>
+        JToolBar remote = <span class="k">new</span> JToolBar(JToolBar.VERTICAL);
+        remote.add(<span class="k">new</span> CommandActionListener(<span class="t">"ON"</span>,     <span class="k">null</span>, <span class="k">new</span> TurnOn(<span class="k">this</span>)));
+        remote.add(<span class="k">new</span> CommandActionListener(<span class="t">"OFF"</span>,    <span class="k">null</span>, <span class="k">new</span> TurnOff(<span class="k">this</span>)));
+        remote.add(<span class="k">new</span> CommandActionListener(<span class="t">"СВЕТ"</span>,   <span class="k">null</span>, <span class="k">new</span> SwitchDevice(<span class="k">this</span>, light)));
+        remote.add(<span class="k">new</span> CommandActionListener(<span class="t">"ЖАЛЮЗИ"</span>, <span class="k">null</span>, <span class="k">new</span> SwitchDevice(<span class="k">this</span>, blinds)));
+        <span class="k">return</span> remote;
+    }
+
+    <span class="c">// --- действия, которые вызывают команды пульта ---</span>
+
+    <span class="k">public void</span> switchDevice(Device device) {
+        room.setCurrent(device);                   <span class="c">// переключить пульт на устройство</span>
+    }
+
+    <span class="k">public void</span> turnOn() {
+        Device device = room.getCurrent();         <span class="c">// узнать, чем сейчас управляем</span>
+        <span class="k">if</span> (device != <span class="k">null</span>) device.on();          <span class="c">// включить ЕГО (вызов стратегии)</span>
+    }
+
+    <span class="k">public void</span> turnOff() {
+        Device device = room.getCurrent();
+        <span class="k">if</span> (device != <span class="k">null</span>) device.off();         <span class="c">// выключить ЕГО</span>
+    }
+}</code></pre>
+
+  <h3>BootClass.java — точка входа</h3>
+  <pre><code><span class="k">public class</span> BootClass {
+    <span class="k">public static void</span> main(String[] args) {
+        <span class="k">try</span> { UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName()); }
+        <span class="k">catch</span> (Exception ignored) { }
+        SwingUtilities.invokeLater(Controller::getInstance);  <span class="c">// создать контроллер (и всё окно) в потоке Swing</span>
+    }
+}</code></pre>
+  <p><code>main</code> — с него Java начинает программу. <code>Controller::getInstance</code> — короткая запись «вызови метод getInstance у Controller». <code>invokeLater</code> — «сделай это в правильном потоке Swing».</p>
+</div>
+
+<!-- ============================ СТРАНИЦА 6: ВИДЫ ============================ -->
+<div class="page">
+  <h2>3 (продолжение). Виды: окно, комната, пульт</h2>
+
+  <h3>view/MyFrame.java — окно</h3>
+  <pre><code><span class="k">public class</span> MyFrame <span class="k">extends</span> JFrame {
+    <span class="k">public</span> MyFrame() {
+        <span class="k">super</span>(<span class="t">"Комната: свет и жалюзи"</span>);        <span class="c">// заголовок окна</span>
+        setDefaultCloseOperation(EXIT_ON_CLOSE);   <span class="c">// крестик = закрыть программу</span>
+    }
+
+    <span class="k">public void</span> setPanels(JPanel roomPanel, JPanel remotePanel) {
+        add(roomPanel, BorderLayout.CENTER);       <span class="c">// комната — в центре</span>
+        add(remotePanel, BorderLayout.EAST);       <span class="c">// пульт — справа</span>
+    }
+}</code></pre>
+  <p><code>BorderLayout</code> — раскладка «по сторонам»: <code>CENTER</code> забирает всё свободное место, <code>EAST</code> — узкая полоса справа.</p>
+
+  <h3>view/RoomPanel.java — рисует комнату</h3>
+  <pre><code><span class="k">public class</span> RoomPanel <span class="k">extends</span> JPanel <span class="k">implements</span> Observer {
+    <span class="k">private final</span> Room room;                      <span class="c">// только читаем состояние</span>
+
+    <span class="k">public</span> RoomPanel(Room room) {
+        <span class="k">this</span>.room = room;
+        setPreferredSize(<span class="k">new</span> Dimension(560, 440));  <span class="c">// желаемый размер панели</span>
+    }
+
+    <span class="k">@Override public void</span> update(Observable o, Object arg) {
+        repaint();                                 <span class="c">// модель изменилась — перерисоваться</span>
+    }
+
+    <span class="k">@Override protected void</span> paintComponent(Graphics g) {
+        <span class="k">super</span>.paintComponent(g);
+        <span class="c">// стена и пол</span>
+        g.setColor(<span class="k">new</span> Color(230, 225, 210));  g.fillRect(0, 0, getWidth(), getHeight());
+        g.setColor(<span class="k">new</span> Color(150, 110, 70));   g.fillRect(0, 320, getWidth(), getHeight() - 320);
+
+        <span class="c">// окно: рама и небо (небо зависит от жалюзи)</span>
+        g.setColor(Color.WHITE); g.fillRect(50, 60, 260, 190);
+        g.setColor(room.isBlindsClosed() ? Color.DARK_GRAY : <span class="k">new</span> Color(120, 190, 240));
+        g.fillRect(60, 70, 240, 170);
+
+        <span class="c">// жалюзи: полоски рисуем, только если они закрыты</span>
+        <span class="k">if</span> (room.isBlindsClosed()) {
+            g.setColor(Color.LIGHT_GRAY);
+            <span class="k">for</span> (<span class="k">int</span> y = 70; y &lt; 240; y += 16) g.fillRect(60, y, 240, 10);
+        }
+
+        <span class="c">// лампа: жёлтая, если горит свет</span>
+        g.setColor(Color.BLACK); g.drawLine(350, 0, 350, 50);
+        g.setColor(room.isLightOn() ? Color.YELLOW : Color.GRAY);
+        g.fillOval(330, 50, 40, 40);
+
+        <span class="c">// стол</span>
+        g.setColor(<span class="k">new</span> Color(120, 80, 50));
+        g.fillRect(120, 280, 200, 15); g.fillRect(130, 295, 12, 45); g.fillRect(295, 295, 12, 45);
+
+        <span class="c">// свет в комнате: пятно света или затемнение</span>
+        <span class="k">if</span> (room.isLightOn()) {
+            g.setColor(<span class="k">new</span> Color(255, 255, 180, 80));   <span class="c">// 4-е число — прозрачность</span>
+            g.fillOval(270, 30, 160, 310);
+        } <span class="k">else</span> {
+            g.setColor(<span class="k">new</span> Color(0, 0, 0, 120));
+            g.fillRect(0, 0, getWidth(), getHeight());
+        }
+
+        <span class="c">// подписи состояния</span>
+        g.setColor(Color.BLACK);
+        g.drawString(<span class="t">"Свет: "</span> + (room.isLightOn() ? <span class="t">"включён"</span> : <span class="t">"выключен"</span>), 20, 20);
+        g.drawString(<span class="t">"Жалюзи: "</span> + (room.isBlindsClosed() ? <span class="t">"закрыты"</span> : <span class="t">"открыты"</span>), 150, 20);
+    }
+}</code></pre>
+  <ul>
+    <li><b>Только читает</b> модель: <code>room.isLightOn()</code>, <code>room.isBlindsClosed()</code>. Ничего не меняет.</li>
+    <li><code>room.isBlindsClosed() ? A : B</code> — тернарный оператор: «если условие — A, иначе B».</li>
+    <li><code>for (int y = 70; y &lt; 240; y += 16)</code> — цикл: y = 70, 86, 102, … пока меньше 240. Рисует полоски жалюзи.</li>
+    <li><code>new Color(r, g, b, a)</code> — цвет с прозрачностью <code>a</code> (0 — прозрачный, 255 — непрозрачный).</li>
+    <li><code>implements Observer</code> + <code>update</code> — «когда модель изменится, перерисуйся».</li>
+  </ul>
+
+  <h3>view/RemotePanel.java — рисует пульт</h3>
+  <pre><code><span class="k">public class</span> RemotePanel <span class="k">extends</span> JPanel <span class="k">implements</span> Observer {
+    <span class="k">private final</span> Room room;
+    <span class="k">private final</span> JLabel currentLabel = <span class="k">new</span> JLabel();  <span class="c">// подпись «Управляет: …»</span>
+
+    <span class="k">public</span> RemotePanel(Room room, JToolBar remote) {   <span class="c">// пульт приходит снаружи (из контроллера)</span>
+        <span class="k">this</span>.room = room;
+        setLayout(<span class="k">new</span> BorderLayout());
+        setPreferredSize(<span class="k">new</span> Dimension(170, 440));
+        add(<span class="k">new</span> JLabel(<span class="t">"ПУЛЬТ"</span>), BorderLayout.NORTH);   <span class="c">// заголовок</span>
+        add(remote, BorderLayout.CENTER);                    <span class="c">// 4 кнопки</span>
+        add(currentLabel, BorderLayout.SOUTH);               <span class="c">// подпись внизу</span>
+        refresh();
+    }
+
+    <span class="k">@Override public void</span> update(Observable o, Object arg) { refresh(); }
+
+    <span class="k">private void</span> refresh() {
+        <span class="k">if</span> (room.getCurrent() != <span class="k">null</span>)
+            currentLabel.setText(<span class="t">"Управляет: "</span> + room.getCurrent().getName());
+    }
+}</code></pre>
+  <p>Панель пульта <b>не создаёт кнопки сама</b> — она получает готовый <code>JToolBar</code> от контроллера и просто показывает его. Так вид не решает, какая команда на какой кнопке.</p>
+</div>
+
+<!-- ============================ СТРАНИЦА 7: СХЕМА ============================ -->
+<div class="page">
+  <h2>4. Схема: кто кого вызывает</h2>
+
+  <p>Нажимаем <b>ON</b> (пульт переключён на «СВЕТ»). Стрелки — кто кого зовёт. Обратите внимание: стрелка идёт <b>только в одну сторону</b> — от кнопки к модели, а потом сигнал возвращается к видам через Observer.</p>
+
+  <div class="flow">
+    <div class="row">
+      <div class="tag view">КНОПКА</div>
+      <div class="arrow">→</div>
+      <div class="what"><b>CommandActionListener.actionPerformed()</b> — нажали кнопку ON, Swing вызвал этот метод. Он вызывает <code>command.execute()</code>.</div>
+    </div>
+    <div class="row">
+      <div class="tag menu">КОМАНДА</div>
+      <div class="arrow">→</div>
+      <div class="what"><b>TurnOn.execute()</b> — одна строка: <code>controller.turnOn()</code>. Команда не знает, что такое свет.</div>
+    </div>
+    <div class="row">
+      <div class="tag ctrl">КОНТРОЛЛЕР</div>
+      <div class="arrow">→</div>
+      <div class="what"><b>Controller.turnOn()</b> — спрашивает у комнаты <code>room.getCurrent()</code> и вызывает у результата <code>device.on()</code>.</div>
+    </div>
+    <div class="row">
+      <div class="tag dev">СТРАТЕГИЯ</div>
+      <div class="arrow">→</div>
+      <div class="what"><b>LightDevice.on()</b> — вызывает <code>room.setLightOn(true)</code>. (Если бы был выбран BlindsDevice — вызвался бы <code>room.setBlindsClosed(false)</code>.)</div>
+    </div>
+    <div class="row">
+      <div class="tag model">МОДЕЛЬ</div>
+      <div class="arrow">→</div>
+      <div class="what"><b>Room.setLightOn(true)</b> — меняет поле <code>lightOn</code> и вызывает <code>update()</code>: <code>setChanged(); notifyObservers();</code></div>
+    </div>
+    <div class="row">
+      <div class="tag view">ВИДЫ</div>
+      <div class="arrow">←</div>
+      <div class="what"><b>RoomPanel.update()</b> и <b>RemotePanel.update()</b> — вызываются <b>моделью</b> (Observer). Оба делают <code>repaint()</code>. <code>RoomPanel.paintComponent</code> рисует жёлтую лампу и светлое пятно.</div>
+    </div>
+  </div>
+
+  <h3>Та же схема словами для доски</h3>
+  <pre><code>кнопка (Swing) ──► CommandActionListener ──► AppCommand.execute()
+                                                │
+                       TurnOn / TurnOff / SwitchDevice
+                                                │
+                                                ▼
+                                         Controller
+                                   ┌────────────┴────────────┐
+                                   ▼                         ▼
+                            room.getCurrent()         room.setCurrent(device)
+                                   │                         │
+                                   ▼                         ▼
+                           Device.on()/off()            Room (поле current)
+                                   │
+                                   ▼
+                            Room.setLightOn / setBlindsClosed
+                                   │
+                              setChanged + notifyObservers
+                                   │
+                     ┌─────────────┴─────────────┐
+                     ▼                           ▼
+              RoomPanel.update()          RemotePanel.update()
+                     │                           │
+                  repaint()                   repaint()</code></pre>
+
+  <div class="box box-warn">
+    <div class="box-title">Что важно подчеркнуть на защите</div>
+    <ul style="margin-bottom:0">
+      <li>Кнопка <b>не вызывает</b> <code>repaint()</code>. Перерисовка идёт от модели через Observer — это и есть правильный MVC.</li>
+      <li>Кнопка <b>не знает</b> про <code>Room</code>. Она знает только свою команду.</li>
+      <li>Команда <b>не знает</b>, какое устройство активно. Это решает контроллер через <code>room.getCurrent()</code>.</li>
+      <li>Вид <b>не меняет</b> модель. Он только читает и рисует.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- ============================ СТРАНИЦА 8: ЦЕПОЧКИ ============================ -->
+<div class="page">
+  <h2>5. Что происходит при каждом нажатии (пошагово)</h2>
+
+  <h3>Нажали «ЖАЛЮЗИ»</h3>
+  <ol>
+    <li><code>CommandActionListener.actionPerformed()</code> → <code>SwitchDevice.execute()</code>.</li>
+    <li><code>SwitchDevice.execute()</code> → <code>controller.switchDevice(blinds)</code>.</li>
+    <li><code>Controller.switchDevice(blinds)</code> → <code>room.setCurrent(blinds)</code>.</li>
+    <li><code>Room.setCurrent</code>: поле <code>current = blinds</code>, затем <code>update()</code> → сигнал Observer.</li>
+    <li><code>RemotePanel.update()</code> → <code>refresh()</code> → подпись «Управляет: ЖАЛЮЗИ». <code>RoomPanel.update()</code> → <code>repaint()</code> (картинка та же, но это нормально).</li>
+  </ol>
+  <p class="small">Итог: свет и жалюзи <b>не изменились</b>, изменился только «прицел» пульта.</p>
+
+  <h3>Теперь нажали ON</h3>
+  <ol>
+    <li><code>CommandActionListener</code> → <code>TurnOn.execute()</code>.</li>
+    <li><code>TurnOn.execute()</code> → <code>controller.turnOn()</code>.</li>
+    <li><code>Controller.turnOn()</code>: <code>Device device = room.getCurrent();</code> — это <code>BlindsDevice</code>.</li>
+    <li><code>device.on()</code> → <code>BlindsDevice.on()</code> → <code>room.setBlindsClosed(false)</code>.</li>
+    <li><code>Room</code> меняет <code>blindsClosed</code> на <code>false</code>, шлёт сигнал.</li>
+    <li><code>RoomPanel.update()</code> → <code>repaint()</code> → небо голубое, полосок жалюзи нет, подпись «Жалюзи: открыты».</li>
+  </ol>
+  <p class="small">Свет при этом <b>не тронут</b> — потому что пульт был на жалюзи.</p>
+
+  <h3>Нажали OFF (пульт всё ещё на жалюзи)</h3>
+  <ol>
+    <li><code>TurnOff.execute()</code> → <code>controller.turnOff()</code>.</li>
+    <li><code>room.getCurrent()</code> → всё ещё <code>BlindsDevice</code>.</li>
+    <li><code>BlindsDevice.off()</code> → <code>room.setBlindsClosed(true)</code> → сигнал → перерисовка: жалюзи закрыты, небо тёмное.</li>
+  </ol>
+
+  <h3>Нажали «СВЕТ», потом ON</h3>
+  <ol>
+    <li><code>SwitchDevice</code> с <code>light</code> → <code>room.setCurrent(light)</code> → подпись «Управляет: СВЕТ».</li>
+    <li>ON → <code>controller.turnOn()</code> → <code>room.getCurrent()</code> = <code>LightDevice</code> → <code>LightDevice.on()</code> → <code>room.setLightOn(true)</code> → лампа жёлтая, пятно света.</li>
+  </ol>
+
+  <h3>Нажали «СВЕТ», потом OFF</h3>
+  <ol>
+    <li><code>LightDevice.off()</code> → <code>room.setLightOn(false)</code> → лампа серая, комната затемнена. Жалюзи не менялись.</li>
+  </ol>
+
+  <table>
+    <tr><th>Что выбрано на пульте</th><th>ON делает</th><th>OFF делает</th></tr>
+    <tr><td><b>СВЕТ</b></td><td>свет горит (<code>lightOn = true</code>)</td><td>свет выключен (<code>lightOn = false</code>)</td></tr>
+    <tr><td><b>ЖАЛЮЗИ</b></td><td>жалюзи открыты (<code>blindsClosed = false</code>)</td><td>жалюзи закрыты (<code>blindsClosed = true</code>)</td></tr>
+  </table>
+
+  <div class="box">
+    <div class="box-title">Проверочный пример (его можно проговорить на защите)</div>
+    <p style="margin-bottom:0">Старт: свет выключен, жалюзи закрыты, пульт на «СВЕТ».<br>
+    Жмём «ЖАЛЮЗИ» → ON: жалюзи открылись, свет всё ещё выключен.<br>
+    Жмём «СВЕТ» → ON: свет включился, жалюзи остались открытыми.<br>
+    Жмём «ЖАЛЮЗИ» → OFF: жалюзи закрылись, свет всё ещё горит.<br>
+    Жмём «СВЕТ» → OFF: свет погас.</p>
+  </div>
+</div>
+
+<!-- ============================ СТРАНИЦА 9: ПАТТЕРНЫ ============================ -->
+<div class="page">
+  <h2>6. Четыре паттерна — простыми словами и где они в коде</h2>
+
+  <h3>Команда (Command)</h3>
+  <p><b>Идея:</b> действие заворачиваем в объект с одним методом <code>execute()</code>. Тот, кто нажимает (кнопка), не знает, что именно произойдёт.</p>
+  <p><b>Аналогия:</b> кнопка вызова лифта. Кнопка не знает, кто приедет и куда поедет — она просто посылает сигнал.</p>
+  <table>
+    <tr><th>Роль</th><th>В нашем коде</th></tr>
+    <tr><td>Команда (интерфейс)</td><td><code>AppCommand</code> — <code>execute()</code></td></tr>
+    <tr><td>Конкретные команды</td><td><code>TurnOn</code>, <code>TurnOff</code>, <code>SwitchDevice</code></td></tr>
+    <tr><td>Инициатор (Invoker)</td><td>кнопки пульта: <code>CommandActionListener</code> + <code>JToolBar</code> в <code>Controller.createRemote()</code></td></tr>
+    <tr><td>Получатель (Receiver)</td><td>на самом деле действие выполняет <code>Controller</code> → <code>Device</code> → <code>Room</code></td></tr>
+  </table>
+  <p class="small"><b>Зачем:</b> чтобы добавить новую кнопку, пишем новый класс-команду и не трогаем ни пульт, ни панели.</p>
+
+  <h3>Стратегия (Strategy)</h3>
+  <p><b>Идея:</b> есть несколько взаимозаменяемых «способов сделать одно и то же». Вместо <code>if (свет) ... else ...</code> мы храним объект-стратегию и вызываем у него метод — какой объект лежит, тот и сработает.</p>
+  <p><b>Аналогия:</b> один пульт, разные устройства. Пульт не меняется — меняется то, чем он управляет.</p>
+  <table>
+    <tr><th>Роль</th><th>В нашем коде</th></tr>
+    <tr><td>Стратегия (интерфейс)</td><td><code>Device</code> — <code>on()</code>, <code>off()</code>, <code>isOn()</code>, <code>getName()</code></td></tr>
+    <tr><td>Конкретные стратегии</td><td><code>LightDevice</code>, <code>BlindsDevice</code></td></tr>
+    <tr><td>Контекст (кто хранит стратегию)</td><td><code>Room.current</code> (поле <code>Device current</code>)</td></tr>
+    <tr><td>Кто переключает</td><td><code>Controller.switchDevice()</code> ← команда <code>SwitchDevice</code> (кнопки СВЕТ/ЖАЛЮЗИ)</td></tr>
+    <tr><td>Кто использует</td><td><code>Controller.turnOn()</code> / <code>turnOff()</code> — <code>room.getCurrent().on()</code></td></tr>
+  </table>
+  <p class="small"><b>Зачем:</b> пульт не знает про свет и жалюзи. Добавим третье устройство (например, «кондиционер») — <code>Controller.turnOn/turnOff</code> не меняются.</p>
+
+  <h3>MVC (Model–View–Controller)</h3>
+  <p><b>Идея:</b> разделить программу на три части, чтобы каждая менялась отдельно.</p>
+  <ul>
+    <li><b>Model</b> — <code>model</code>: <code>Room</code>, <code>Device</code>, <code>LightDevice</code>, <code>BlindsDevice</code>. Данные и правила. Ничего не знает про экран.</li>
+    <li><b>View</b> — <code>view</code> + <code>view.menu</code>: <code>MyFrame</code>, <code>RoomPanel</code>, <code>RemotePanel</code>, кнопки. Только показывает.</li>
+    <li><b>Controller</b> — <code>controller.Controller</code>: принимает действия от кнопок и меняет модель. Связывает всё.</li>
+  </ul>
+  <p><b>Почему это важно (для преподавателя):</b> раньше кнопка сама вызывала <code>repaint()</code> — то есть вид сам себя перерисовывал после действия, и контроллера как слоя не было. Теперь перерисовкой управляет модель (через Observer), а действия идут через контроллер.</p>
+
+  <h3>Наблюдатель (Observer)</h3>
+  <p><b>Идея:</b> объект-«издатель» (<code>Observable</code>) хранит список подписчиков (<code>Observer</code>) и при изменении сам их оповещает.</p>
+  <p><b>Аналогия:</b> рассылка в мессенджере. Модель не знает, кто подписан, — она просто шлёт сообщение.</p>
+  <table>
+    <tr><th>Роль</th><th>В нашем коде</th></tr>
+    <tr><td>Издатель</td><td><code>Room extends Observable</code>; <code>setChanged(); notifyObservers();</code></td></tr>
+    <tr><td>Подписчики</td><td><code>RoomPanel</code>, <code>RemotePanel</code> — <code>implements Observer</code></td></tr>
+    <tr><td>Подписка</td><td><code>room.addObserver(roomPanel)</code>, <code>room.addObserver(remotePanel)</code> в <code>Controller</code></td></tr>
+    <tr><td>Реакция</td><td><code>update()</code> → <code>repaint()</code> / обновление подписи</td></tr>
+  </table>
+  <p class="small"><b>Ловушка:</b> без <code>setChanged()</code> метод <code>notifyObservers()</code> ничего не делает.</p>
+</div>
+
+<!-- ============================ СТРАНИЦА 10: ТАБЛИЦА + ВОПРОСЫ ============================ -->
+<div class="page">
+  <h2>7. Где что искать (таблица-шпаргалка)</h2>
+  <table>
+    <tr><th style="width:62mm">Вопрос</th><th>Ответ — где смотреть</th></tr>
+    <tr><td>Где начинается программа?</td><td><code>BootClass.main</code> → <code>Controller.getInstance()</code></td></tr>
+    <tr><td>Где создаётся всё окно?</td><td><code>Controller</code>, конструктор</td></tr>
+    <tr><td>Где создаются 4 кнопки?</td><td><code>Controller.createRemote()</code> — <code>JToolBar</code> + 4 <code>CommandActionListener</code></td></tr>
+    <tr><td>Что делает кнопка ON?</td><td><code>TurnOn.execute()</code> → <code>controller.turnOn()</code></td></tr>
+    <tr><td>Что делают кнопки СВЕТ/ЖАЛЮЗИ?</td><td><code>SwitchDevice.execute()</code> → <code>controller.switchDevice(device)</code></td></tr>
+    <tr><td>Где хранится, чем управляет пульт?</td><td><code>Room.current</code> (поле <code>Device current</code>)</td></tr>
+    <tr><td>Где хранится «свет горит?»</td><td><code>Room.lightOn</code>, вопрос — <code>room.isLightOn()</code></td></tr>
+    <tr><td>Где хранится «жалюзи закрыты?»</td><td><code>Room.blindsClosed</code>, вопрос — <code>room.isBlindsClosed()</code></td></tr>
+    <tr><td>Что делает «включить» для света?</td><td><code>LightDevice.on()</code> → <code>room.setLightOn(true)</code></td></tr>
+    <tr><td>Что делает «включить» для жалюзи?</td><td><code>BlindsDevice.on()</code> → <code>room.setBlindsClosed(false)</code> (открыть)</td></tr>
+    <tr><td>Где рисуется комната?</td><td><code>RoomPanel.paintComponent(Graphics g)</code></td></tr>
+    <tr><td>Кто вызывает перерисовку?</td><td>модель: <code>Room.update()</code> → <code>Observer.update()</code> → <code>repaint()</code></td></tr>
+    <tr><td>Где подпись «Управляет: …»?</td><td><code>RemotePanel.refresh()</code></td></tr>
+    <tr><td>Где интерфейс команды?</td><td><code>view.menu.AppCommand</code></td></tr>
+    <tr><td>Где интерфейс стратегии?</td><td><code>model.device.Device</code></td></tr>
+  </table>
+
+  <h2 style="margin-top:4mm">8. Вопросы на защите и готовые ответы</h2>
+
+  <div class="qa"><div class="q">1. Где здесь паттерн «Команда»?</div>
+  <p>Интерфейс <code>AppCommand</code> с методом <code>execute()</code>; конкретные команды <code>TurnOn</code>, <code>TurnOff</code>, <code>SwitchDevice</code>. Кнопка (<code>CommandActionListener</code>) только вызывает <code>execute()</code> и не знает, что будет сделано.</p></div>
+
+  <div class="qa"><div class="q">2. Где паттерн «Стратегия»?</div>
+  <p>Интерфейс <code>Device</code> и две реализации: <code>LightDevice</code>, <code>BlindsDevice</code>. Текущая стратегия хранится в <code>Room.current</code>. Кнопки СВЕТ/ЖАЛЮЗИ её подменяют, а <code>Controller.turnOn()</code> вызывает <code>on()</code> у текущей, не зная, какая это.</p></div>
+
+  <div class="qa"><div class="q">3. Где MVC?</div>
+  <p>Model — пакет <code>model</code> (<code>Room</code>, устройства). View — <code>view</code> и <code>view.menu</code> (панели, окно, кнопки). Controller — <code>controller.Controller</code>. Модель не знает про виды, виды не меняют модель, контроллер связывает.</p></div>
+
+  <div class="qa"><div class="q">4. Почему кнопка не вызывает repaint()?</div>
+  <p>Потому что перерисовку должен инициировать вид при изменении модели (Observer), а не обработчик кнопки. Кнопка → команда → контроллер → модель → <code>notifyObservers()</code> → <code>update()</code> → <code>repaint()</code>. Иначе вид и контроллер смешиваются.</p></div>
+
+  <div class="qa"><div class="q">5. Почему on() у жалюзи делает setBlindsClosed(false)?</div>
+  <p>Для пульта «включить» = «привести в активное состояние». Для света это «гореть», для жалюзи — «быть открытыми». В модели поле названо честно (<code>blindsClosed</code>), а стратегия переводит <code>on/off</code> в <code>false/true</code>.</p></div>
+
+  <div class="qa"><div class="q">6. Зачем setChanged() перед notifyObservers()?</div>
+  <p><code>Observable</code> по умолчанию считает, что изменений нет, и не шлёт сигнал. <code>setChanged()</code> помечает «изменение есть», и только тогда <code>notifyObservers()</code> оповещает подписчиков.</p></div>
+
+  <div class="qa"><div class="q">7. Что будет, если нажать ON, когда пульт на жалюзи?</div>
+  <p>Контроллер возьмёт <code>room.getCurrent()</code> → <code>BlindsDevice</code> → <code>on()</code> → жалюзи откроются. Свет не изменится.</p></div>
+
+  <div class="qa"><div class="q">8. Как добавить третье устройство, например вентилятор?</div>
+  <p>Написать <code>FanDevice implements Device</code>, создать его в <code>Controller</code>, добавить кнопку <code>SwitchDevice(this, fan)</code>. <code>turnOn/turnOff</code> менять не нужно — они работают с любой стратегией.</p></div>
+
+  <div class="qa"><div class="q">9. Зачем Controller — синглтон?</div>
+  <p>Чтобы всё окно и все виды создавались один раз и обращались к одному контроллеру. Конструктор <code>private</code>, доступ через <code>getInstance()</code>. Так же сделано в образце-рисовалке.</p></div>
+
+  <div class="qa"><div class="q">10. Как связаны кнопка и команда?</div>
+  <p><code>CommandActionListener</code> — наследник <code>AbstractAction</code> (кнопка Swing). Внутри он хранит <code>AppCommand</code> и в <code>actionPerformed</code> вызывает <code>command.execute()</code>. Это переходник между Swing и нашими командами.</p></div>
+</div>
+
+<!-- ============================ СТРАНИЦА 11: ГЛОССАРИЙ + ЧЕК-ЛИСТ ============================ -->
+<div class="page">
+  <h2>9. Мини-глоссарий Java-слов из кода</h2>
+  <table>
+    <tr><th style="width:38mm">Слово</th><th>Что значит</th></tr>
+    <tr><td><code>package</code></td><td>Папка для классов. Первая строка файла.</td></tr>
+    <tr><td><code>import</code></td><td>Подключить чужой класс, чтобы писать его короткое имя.</td></tr>
+    <tr><td><code>interface</code></td><td>Договор: список методов без кода. Реализуется через <code>implements</code>.</td></tr>
+    <tr><td><code>implements</code></td><td>«Этот класс выполняет договор интерфейса» — обязан написать все его методы.</td></tr>
+    <tr><td><code>extends</code></td><td>Наследование: берёт всё от родителя и добавляет своё.</td></tr>
+    <tr><td><code>private</code> / <code>public</code></td><td>Скрыто / доступно всем.</td></tr>
+    <tr><td><code>final</code></td><td>Нельзя переприсвоить после установки.</td></tr>
+    <tr><td><code>static</code></td><td>Принадлежит классу, а не объекту (например, <code>getInstance()</code>, <code>main</code>).</td></tr>
+    <tr><td><code>null</code></td><td>«Ничего» — ссылка, которая ни на что не указывает.</td></tr>
+    <tr><td><code>new</code></td><td>Создать объект.</td></tr>
+    <tr><td><code>this</code></td><td>«Этот объект» (поле или метод текущего объекта).</td></tr>
+    <tr><td><code>super</code></td><td>Обращение к родителю (например, <code>super.paintComponent(g)</code>).</td></tr>
+    <tr><td><code>@Override</code></td><td>Пометка «переопределяю метод родителя».</td></tr>
+    <tr><td><code>if / else</code></td><td>Если / иначе.</td></tr>
+    <tr><td><code>for</code></td><td>Цикл: повторить несколько раз.</td></tr>
+    <tr><td><code>return</code></td><td>Вернуть значение и выйти из метода.</td></tr>
+    <tr><td><code>==</code> / <code>!=</code></td><td>Равно ли / не равно ли.</td></tr>
+    <tr><td><code>!</code></td><td>Логическое НЕ (переворот boolean).</td></tr>
+    <tr><td><code>a ? b : c</code></td><td>Тернарный оператор: «если a — то b, иначе c».</td></tr>
+    <tr><td><code>+</code> для строк</td><td>Склейка текста: <code>"Свет: " + "вкл"</code>.</td></tr>
+    <tr><td><code>void</code></td><td>Метод ничего не возвращает.</td></tr>
+    <tr><td><code>boolean</code></td><td>Тип «да/нет»: <code>true</code> / <code>false</code>.</td></tr>
+  </table>
+
+  <h2 style="margin-top:4mm">10. Чек-лист «успел сказать на защите»</h2>
+  <div class="box box-good">
+    <ol style="margin-bottom:0">
+      <li>Что делает программа: комната + пульт с 4 кнопками, СВЕТ/ЖАЛЮЗИ выбирают устройство, ON/OFF включают/выключают выбранное.</li>
+      <li>Три слоя MVC: <b>model</b> (Room + Device), <b>controller</b> (Controller), <b>view</b> (RoomPanel, RemotePanel, MyFrame, кнопки).</li>
+      <li>Главная цепочка: кнопка → команда → контроллер → стратегия → модель → Observer → вид → repaint.</li>
+      <li>Команда: <code>AppCommand.execute()</code>, реализации <code>TurnOn</code>, <code>TurnOff</code>, <code>SwitchDevice</code>.</li>
+      <li>Стратегия: <code>Device</code>, реализации <code>LightDevice</code>, <code>BlindsDevice</code>, хранится в <code>Room.current</code>.</li>
+      <li>Observer: <code>Room extends Observable</code>, панели <code>implements Observer</code>, подписка <code>room.addObserver(...)</code>.</li>
+      <li>Кнопка не вызывает <code>repaint()</code> и не трогает модель напрямую — только контроллер.</li>
+      <li>Вид ничего не меняет — только читает <code>isLightOn()</code>, <code>isBlindsClosed()</code>, <code>getCurrent()</code>.</li>
+      <li>Пример: пульт на ЖАЛЮЗИ → ON открывает жалюзи, свет не трогается.</li>
+      <li>Расширение: третье устройство = новый класс <code>implements Device</code> + кнопка, <code>turnOn/turnOff</code> не меняются.</li>
+    </ol>
+  </div>
+
+  <div class="box box-warn">
+    <div class="box-title">Если совсем растерялись — начните с этой фразы</div>
+    <p style="margin-bottom:0">«Программа разделена на три слоя: модель хранит состояние комнаты и выбранное устройство, вид только рисует, контроллер связывает кнопки с моделью.
+    Кнопки — это команды: они вызывают контроллер. СВЕТ и ЖАЛЮЗИ переключают стратегию — какое устройство сейчас на пульте.
+    ON и OFF вызывают <code>on()</code> или <code>off()</code> у текущей стратегии. Когда модель меняется, она оповещает виды через Observer, и те перерисовываются».</p>
+  </div>
+</div>
+
+</body>
+</html>
